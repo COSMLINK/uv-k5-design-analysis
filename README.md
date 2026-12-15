@@ -32,8 +32,7 @@
 .
 ├── README.md
 ├── docs/          设计分析文档（中文）
-├── schematic/     PDF 原理图（待放入）
-└── tools/         网表重建与估算脚本
+└── schematic/     PDF 原理图（待放入）
 ```
 
 ## 依据
