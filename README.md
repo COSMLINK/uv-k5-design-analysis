@@ -34,7 +34,6 @@
 
 ## 依据
 
-- 原理图：CF2608234.SchDoc（Altium）。本仓库不包含 Altium 源文件，PDF 原理图放在 `schematic/`。
 - BK4829 原厂手册（引脚定义）。
 - Mitsubishi RD02LUS2 数据手册：https://www.mitsubishielectric.co.jp/semiconductors/hf/products/datasheet/rd02lus2.pdf
 - UMC4NTR（DTA114Y + DTC114E）：https://www.lcsc.com/product-detail/C122978.html
