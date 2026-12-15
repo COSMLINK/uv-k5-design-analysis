@@ -1,18 +1,6 @@
 # 05 Transmit Chain
 
-```
-BK4829 PAOUT (pin 17)
-  → C167 15pF → Q12 (2SC3356) base, R44 33k collector-base feedback bias
-  → Q12 collector: shunt tuning inductance switched by band (VHF: L20 100nH; UHF: L20∥L21 ≈ 12.3nH)
-  → C68 10pF → Q19 (2SK3078A) gate, R28 100Ω gate resistor, gate bias from APC
-  → Q19 drain: feed L35 560nH → L28 82nH → PA supply; C61 470pF DC-blocked output
-  → Interstage: C52 22pF shunt + L16 35nH series (VHF); on UHF, C60 + D3/D4 bypass L16
-  → C46 1nF → L13 10nH → Q18 (RD02LUS2) gate, R12 47Ω gate resistor, gate bias from APC
-  → Q18 drain: C24 30pF + C28 10pF shunt, L9 45nH shunt tuning (C153 AC ground) → L29 320nH → PA supply
-  ├─ C26 100pF → D17∥D18 → UHF elliptic LPF → C15 → D23 → D20 → C8 ┐
-  └─ L11 18nH → C39 68pF/C36 15pF → C41 → D25 → VHF elliptic LPF → D24 → D21 ┴→ antenna node
-       Antenna node (C7 2.2pF to GND) → L1 18nH → J1; L32 1µH to GND (DC return + ESD bleed)
-```
+![Transmit chain](../img/05-transmit-chain.en.svg)
 
 ## 5.1 Three Amplifier Stages Shared by Both Bands
 

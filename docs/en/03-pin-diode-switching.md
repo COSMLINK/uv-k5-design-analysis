@@ -4,22 +4,7 @@
 
 ## 3.1 Three Layers of Control
 
-```
-                 BK4829 (MCU writes the GPIO register over the 3-wire bus)
-          GPIO6(pin28)         GPIO5(pin29)       GPIO3(pin31)   GPIO2(pin32)
-              │                    │                  │              │
-  Layer 1  U8 high-side sw     R37→Q11→Q10         (UHF select)   (VHF select)
-          VCC→RX main 3.3V    VBATT_SW→L23→VC3        │              │
-              │                    │                  │              │
-  Layer 2 ┌───┴─────────┐      ┌───┴──────────┐       │              │
-          U9(GPIO3)  U6(GPIO2) U4(GPIO3,     U5(GPIO2,
-          UHF-RX     VHF-RX    via R34 56Ω)  via R42 56Ω)
-                               UHF-TX        VHF-TX
-              │                    │
-  Layer 3 Each rail pushes DC through a current-limit resistor + choke/bias
-          inductor into its PIN diodes
-          → diode on = RF path connected; zero bias = open
-```
+![Three control layers](../img/03-control-layers.en.svg)
 
 - In layer 2, the supply pins of U9/U6 connect to the RX main rail and those of U4/U5 to VC3, so every band rail = main rail AND band select (a hardware AND).
 - There is **no interlock** between the two layer-1 main rails; mutual exclusion is done in firmware (see [07 Firmware Verification](07-firmware-verification.md)).
@@ -48,14 +33,7 @@ The KDS114E (RX side, interstage, UHF antenna side) and 1SS314 (before and after
 
 **Antenna → RX common node (shared by both bands)**
 
-```
-Antenna node ─ C9 470pF ─┬─ D15 ─ D16 ─┬─ C22 470pF ─ RX common node
-                        │  (A←K)(A←K) │
-                   R124 3.3k        R6 3.3k
-                        │             │
-                   Q17 collector    RX main 3.3V
-                   (C139 1nF to GND)
-```
+![Antenna T/R switch](../img/03-antenna-switch.en.svg)
 
 DC: RX main rail → R6 → D16 → D15 → R124 → Q17 → ground, about 0.27 mA. Q17's base hangs directly on the RX main rail, so it saturates as soon as the rail comes up and provides the return path for D15/D16. When the RX main rail drops, the DTC114E's internal base-emitter resistor turns it off reliably, the bottom of R124 becomes high impedance, and D15/D16 are hard to "pump on" by rectified TX RF.
 

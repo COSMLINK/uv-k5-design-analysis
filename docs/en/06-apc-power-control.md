@@ -2,31 +2,7 @@
 
 ## 6.1 Structure
 
-```
-VBATT ─┬─ R117∥R118∥R119 (3×0.39Ω = 0.13Ω) ─ PA supply ─→ L28/L35 → Q19 drain
-       │                                          └──→ L29/L9  → Q18 drain
-       │
-   U15B differential amplifier (current sense)
-   + input pin 5: VBATT ─ R162 150k ─┬─ R161 150k ─ R160 150k ─ GND   → V+ = 2/3·VBATT
-                                     C163 470pF across the two inputs
-   − input pin 6: PA supply ─ R153 150k ─┬─ R155 150k ─ R150 150k ─ pin 7 output (C173 100pF across R150)
-   Output pin 7: V_I = 2 × (VBATT − V_PA supply) = 2 × 0.13Ω × I_PA = 0.26 V/A
-
-   U15A error amplifier
-   + input pin 3: VRAMP (pin 18, C113 1µF) ─ R148 10k ─┬─ R149 100k ─┬─ pin 3
-                                                    C158 100nF     R156 33k to GND
-               V_REF = 0.2308 × VRAMP
-   − input pin 2: V_I ─ R130 10k ─ pin 2 ─ R151 1M ─ pin 1 output   (gain 100, C164 not fitted)
-   Output pin 1: (C174 470pF to GND) V_O = 101·V_REF − 100·V_I
-
-   Actuator
-   pin 1 ─ R152 2.2k ─ APC node (C57 10µF + C44 10nF + C62 1nF to GND)
-          ├─ R15 33k ─┬─ R12 47Ω ─ Q18 gate     V_G18 ≈ 0.59 × V_APC (R16 47k to GND, C37 10nF)
-          │           R16 47k
-          └─ R23 100k ─┬─ R28 100Ω ─ Q19 gate   V_G19 ≈ 0.25 × V_APC (R22 33k to GND, C65 1nF)
-                       R22 33k
-   U15 supply pin 8 = VC3: powered only during transmit
-```
+![APC loop](../img/06-apc-loop.en.svg)
 
 ## 6.2 How It Works
 

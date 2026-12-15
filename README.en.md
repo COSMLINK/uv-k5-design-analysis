@@ -33,7 +33,8 @@ Suggested reading order: 00 → 01 → 02 → 03, then 04–06 as interested; 07
 ├── README.en.md   English readme
 ├── docs/
 │   ├── zh/        Design analysis (Chinese)
-│   └── en/        Design analysis (English)
+│   ├── en/        Design analysis (English)
+│   └── img/       Diagrams (SVG, Chinese and English)
 └── schematic/     PDF schematic (to be added)
 ```
 

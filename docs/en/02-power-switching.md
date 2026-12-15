@@ -16,29 +16,11 @@ The direction can be confirmed from topology alone: U8 pin 3 connects to VCC, an
 
 ## 2.2 RX Main Rail (controlled by GPIO6)
 
-```
-GPIO6 = 1
- └ U8 (UMC4N) on → RX main rail = 3.3 V (test point A29)
-    ├ C92 100 nF / C99 100 nF / C145 1 nF decoupling
-    ├ R6 3.3 k ──→ forward-biases D16 / D15 (antenna-side T/R switch)
-    ├ Q17 base ──→ provides the DC return for D16 / D15
-    ├ U9 pin 3 ──→ if GPIO3 = 1, outputs the UHF-RX rail
-    └ U6 pin 3 ──→ if GPIO2 = 1, outputs the VHF-RX rail
-```
+![RX main rail](../img/02-rx-rail.en.svg)
 
 ## 2.3 TX Rail VC3 (controlled by GPIO5)
 
-```
-GPIO5 = 1
- └ R37 1 k → Q11 (DTC114E) on
-    └ pulls Q10 gate low through R36 470 Ω (R35 10 k gate-source pull-up)
-       └ Q10 (SI2301) on → VBATT_SW through L23 → VC3
-          ├ U15 pin 8 ──→ APC op-amp powered
-          ├ R147 10 k ──→ bleed to ground
-          ├ R135 470 Ω → L26 2.2 µH → RX common node, forward-biases D9 / D19, shorting the RX input
-          ├ R34 56 Ω → U4 pin 3 ──→ if GPIO3 = 1, outputs the UHF-TX rail
-          └ R42 56 Ω → U5 pin 3 ──→ if GPIO2 = 1, outputs the VHF-TX rail
-```
+![TX rail VC3](../img/02-tx-rail.en.svg)
 
 > **Easy to misread**: the Q19 and Q18 drain supply comes straight from VBATT through R117∥R118∥R119 and is always on. What decides whether the radio transmits is the gate bias: with VC3 off, U15 has no supply, the APC output is 0, and both enhancement-mode FETs have zero gate voltage and stay off.
 
