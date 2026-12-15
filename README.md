@@ -35,7 +35,8 @@
 │   ├── zh/        设计分析文档（中文）
 │   ├── en/        设计分析文档（英文）
 │   └── img/       示意图（SVG，中英文各一套）
-└── schematic/     PDF 原理图（待放入）
+├── schematic/     PDF 原理图（待放入）
+└── LICENSE        CC BY-SA 4.0
 ```
 
 ## 依据
@@ -46,6 +47,12 @@
 - 开源固件（只引用函数名与行为描述，未复制代码）：
   - armel/uv-k1-k5v3-firmware-custom（K1/K5 V3，BK4829）：https://github.com/armel/uv-k1-k5v3-firmware-custom
   - egzumer/uv-k5-firmware-custom（K5 V1，BK4819，提交 7607f0a）：https://github.com/egzumer/uv-k5-firmware-custom
+
+## 许可
+
+本仓库的文档和示意图（`README*.md`、`docs/`）© 2026 COSMLINK，采用 [知识共享 署名-相同方式共享 4.0 国际许可协议（CC BY-SA 4.0）](https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans) 发布，全文见 [LICENSE](LICENSE)。转载或改编请注明出处，并以相同许可发布。
+
+`schematic/` 中的原理图版权归原厂所有，不在本许可范围内。
 
 ## 免责声明
 

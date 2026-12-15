@@ -35,7 +35,8 @@ Suggested reading order: 00 → 01 → 02 → 03, then 04–06 as interested; 07
 │   ├── zh/        Design analysis (Chinese)
 │   ├── en/        Design analysis (English)
 │   └── img/       Diagrams (SVG, Chinese and English)
-└── schematic/     PDF schematic (to be added)
+├── schematic/     PDF schematic (to be added)
+└── LICENSE        CC BY-SA 4.0
 ```
 
 ## Sources
@@ -46,6 +47,12 @@ Suggested reading order: 00 → 01 → 02 → 03, then 04–06 as interested; 07
 - Open-source firmware (only function names and behaviour are cited; no code is copied):
   - armel/uv-k1-k5v3-firmware-custom (K1/K5 V3, BK4829): https://github.com/armel/uv-k1-k5v3-firmware-custom
   - egzumer/uv-k5-firmware-custom (K5 V1, BK4819, commit 7607f0a): https://github.com/egzumer/uv-k5-firmware-custom
+
+## License
+
+The documents and diagrams in this repository (`README*.md`, `docs/`) are © 2026 COSMLINK and licensed under the [Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/). See [LICENSE](LICENSE) for the full text. If you share or adapt them, give credit and release your version under the same license.
+
+The schematic in `schematic/` is copyrighted by the original manufacturer and is not covered by this license.
 
 ## Disclaimer
 
