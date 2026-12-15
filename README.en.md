@@ -4,7 +4,7 @@ English | [中文](README.md)
 
 An analysis of the circuit design of the Quansheng UV-K5 V3 dual-band handheld transceiver main board (BK4829 + PY32F071), focused on the **RF front end**: RX/TX and band switching, the receive chain, the transmit chain, APC power control, and verification of these inferences against open-source firmware.
 
-All conclusions come from netlist reconstruction and calculation on the Altium schematic, cross-checked against open-source firmware. Values marked "inferred" or "estimated" need confirmation by measurement.
+All conclusions come from netlist reconstruction and calculation on the physical board, cross-checked against open-source firmware. Values marked "inferred" or "estimated" need confirmation by measurement.
 
 ## The Board's Design Idea in One Paragraph
 
